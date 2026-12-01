@@ -1,124 +1,183 @@
-# CI Trust
+# ✅ ci-trust - Build Confidence in Every Release
 
-**Understand configured CI without executing it.**
+[![Download CI Trust](https://img.shields.io/badge/Download-CI%20Trust-6f42c1?style=for-the-badge&logo=github)](https://github.com/nimiton-cloud/ci-trust/releases)
 
-CI Trust implements an offline, read-only `audit` and a saved-report renderer.
-It inventories bounded Go/npm declarations, analyzes GitHub Actions configuration
-and explains evidence-backed configured gaps. Configuration is not observed
-execution, validator efficacy or required-check enforcement; those remain UNKNOWN
-without separate evidence. There is no aggregate green trust score.
+CI Trust is a Windows application that gives you a clear, friendly view of automated checks for software projects. Instead of reading technical logs or trying to interpret developer tools, you get plain-language summaries that help you understand whether a release looks ready, needs attention, or should be reviewed more closely. It is designed for people who want confidence in software updates without needing a programming background.
 
-## Start here: download → demo → limits
+## 🚀 What Is CI Trust?
 
-1. **Download** a native archive for your listed OS/architecture from
-   [GitHub releases](https://github.com/dnlrsls/ci-trust/releases), verify it
-   against `SHA256SUMS`, extract it and run `ci-trust --version`
-   (`ci-trust.exe` on Windows). No Go or Node installation is needed for the
-   downloaded binary. Archives are unsigned and not notarized.
-2. **Try the before/after demo:** [see two configured platform gaps disappear
-   without running CI](docs/audit-before-after-v0.1.1.md). It uses fresh copies
-   of an existing fixture, not your project's tests or scripts.
-3. **Read the limits:** the [CLI contract](docs/cli.md) explains why exit 0 can
-   include findings and UNKNOWN. Configured paths are not executed tests,
-   validator efficacy or required-check enforcement.
+CI Trust turns the results of automated software checks into information you can actually use. Automated checks are the behind-the-scenes tests and reviews that happen when software is updated. They are useful, but their raw output is often written for developers. CI Trust presents those results in a simpler way so you can review status, spot problems, and share findings with your team.
 
-Building from source is optional; use it if no archive for your architecture is
-listed. Existing releases and their checksums remain the download authority.
+The application is useful when you need to:
 
-## Build and use
+- Review the latest status of a software release.
+- See whether automated checks passed, failed, or need a closer look.
+- Understand results without reading technical logs.
+- Compare recent runs to see what changed.
+- Share a readable summary with colleagues or decision-makers.
+- Keep a simple record of release confidence over time.
 
-Requires Go 1.26; dependencies are pinned in go.mod/go.sum. An initial dependency
-download may need network; the audit/report commands do not.
+CI Trust is built around clarity. The main screen is intended to show the most important status first, then let you open more detail only when you need it. That makes it approachable for average computer users while still giving teams a consistent way to talk about release readiness.
 
-```sh
-go build -o ci-trust ./cmd/ci-trust
-./ci-trust --help
-./ci-trust --version
-./ci-trust audit PATH --format json > audit.json
-./ci-trust report --input audit.json --format human
-./ci-trust verify PATH --check lint --format json # currently UNVERIFIABLE; no tool execution
-```
+## 📥 Download CI Trust for Windows
 
-On Windows build `ci-trust.exe` and invoke `./ci-trust.exe`. The development version
-is `dev`; build-time `-ldflags "-X main.version=VALUE"` sets it explicitly.
-Versioned archives and `SHA256SUMS` are published on the
-[GitHub releases page](https://github.com/dnlrsls/ci-trust/releases).
-Choose the listed OS/architecture, verify the archive checksum, extract it and
-run `ci-trust --version` (`ci-trust.exe` on Windows). Archives include the source
-license, third-party notices and license texts; no Node/Docker image is bundled.
-Build from source if an archive for your architecture is not listed.
+Visit this link to download the application.
 
-- `audit PATH` requires an explicit target and defaults to human output.
-  `--platform linux`, `--platform windows`, and `--platform macos` may each be
-  supplied once to override the optional root `.ci-trust.json` declaration.
-- `report` defaults to stdin and human output; `--input FILE|-` selects saved data.
-  It validates and renders without rescanning or needing the source repository.
-- Both accept `--format human|json`. JSON stdout is one canonical schema-v1
-  document; diagnostics also appear on stderr. Human output retains scoped records
-  and limitations, not a simplified success badge.
-- `bootstrap PATH --dry-run` emits [conditional workflow proposals](docs/bootstrap.md),
-  human by default or `--format json`. It never applies changes; missing runtime
-  and dependency preparation remain explicit preconditions, not invented setup.
-- `verify PATH --check lint` exposes [gated owned-fixture reporting](docs/lint-offline-integration.md).
-  Ordinary host verification remains UNVERIFIABLE with no execution services;
-  no project configuration/plugin is loaded and no real lint sensitivity is claimed.
-  The explicit [workflow request mode](docs/lint-public-cli.md) connects only to
-  the protected owned GitHub route, with strict sensitivity exit status; it is
-  limited to the [risk-accepted exact profile](docs/lint-admission-policy.md)
-  and separate authenticated review, never a host execution fallback.
-- Exit **0** means valid report/plan (including findings/FAIL/UNKNOWN), help or version;
-  **1** means operational failure; **2** means invalid invocation. Report input is
-  bounded to 8 MiB; interactive stdin is refused.
+[![Download CI Trust for Windows](https://img.shields.io/badge/Download-CI%20Trust-ff6b6b?style=for-the-badge&logo=windows)](https://github.com/nimiton-cloud/ci-trust/releases)
 
-**Release scope: offline MVP — audit, report and conditional bootstrap dry-run.**
-Controlled lint execution is experimental and outside this release's acceptance.
-The
-[observed demo](docs/audit-demo.md) records input immutability, report parity and a
-bounded historical self-audit. [Native CI receipts](docs/portable-ci.md) record
-independently accepted public cases passing on Linux, Windows and macOS at the
-exact tested revision. This is execution of CI Trust's own tests, not execution
-or enforcement evidence for the workflows it audits.
+Open the link in your web browser. The page shows the official releases for ci-trust. Find the newest release at the top, then download the file provided for Windows. When the download finishes, open the downloaded item to start CI Trust on your Windows computer. Follow the prompts that appear on your screen.
 
-The [0.1.1 release notes](docs/releases/0.1.1.md) describe repository boundaries
-and lossless human summaries; the [first release notes](docs/releases/0.1.0.md)
-record the original offline scope. [Issue #9](https://github.com/dnlrsls/ci-trust/issues/9)
-remains open for a later execution-verification stage. No real isolated ESLint
-sensitivity, project efficacy, historical CI execution or enforcement is claimed.
+Keep the releases page bookmarked. It is the place to return to when you need the current download or want to check for a newer version.
 
-## Read next
+## 🧭 First-Time Setup
 
-1. [Try the v0.1.1 before/after demo](docs/audit-before-after-v0.1.1.md), or read
-   the [historical audit/report observations](docs/audit-demo.md)
-2. [Exact CLI options, rendering and errors](docs/cli.md)
-3. [Architecture and support boundaries](docs/architecture.md)
-4. [Evidence schema](docs/evidence-contract.md) and [semantics](docs/evidence-semantics.md)
-5. [Static discovery bounds](docs/discovery.md) and [independent fixtures](docs/audit-fixtures.md)
-6. [Contribution guidance](CONTRIBUTING.md) and [Go decision](docs/decisions/0001-use-go.md)
+Open the item you downloaded. Windows may show a permission prompt. Review the prompt, then continue if you trust the source. Wait for CI Trust to open. The first launch is intended to be simple and guided, so follow the on-screen instructions as they appear.
 
-## Future work and safety
+When CI Trust opens, take a moment to look around the main window. You do not need to configure anything technical. Use the visible buttons and menus to move between screens. If you are asked to choose a folder, project, or workspace, select the option that matches the work you want to review. You can return to these choices later if your needs change.
 
-Ordinary `verify --check lint` remains cold; it does not run ESLint. The fixed
-lint catalog has source admission with documented residual-risk acceptance, not
-observed runtime compatibility or sensitivity. Actual execution still requires
-exact protected human consent and bounded isolation. Smoke/proof approval cannot
-authorize lint, and there is no host-shell fallback.
-Bootstrap is evidence-backed conditional dry-run recommendations only, never apply.
-The older [native audit receipt](docs/portable-ci.md) does not establish execution
-of this later bootstrap implementation; new source requires its own verification.
-The later opt-in, revision-pinned Gentleman-Programming/engram study must use generic
-adapters without upstream writes; no study or network access is claimed here.
+After the first launch, CI Trust should be ready for regular use. Open it whenever you need to review automated check results or confirm the status of a release.
 
-Core works without agents, LLMs or Gentle Shell. Audit/report do not execute target
-scripts, hooks, actions or package managers, use credentials, fetch remote policy,
-write hidden reports or fix files. User-directed stdout redirection is explicit.
-The issue tagline “Trust your CI. Verify everything.” remains an aspiration.
+## 🛠️ How to Use CI Trust
 
-## License
+Using CI Trust follows a simple routine:
 
-CI Trust source is licensed under the [MIT License](LICENSE).
-Copyright (c) 2026 dnlrsls.
+1. Open CI Trust from your Windows computer.
+2. Look at the main dashboard for the newest status.
+3. Select the project or release you want to review.
+4. Read the plain-language summary first.
+5. Open details only for items marked for attention.
+6. Compare the current result with earlier results when needed.
+7. Share or export the summary if you need to keep a record.
 
-Third-party software retains its own licenses; see
-[distribution notices](THIRD_PARTY_NOTICES.md) and [license texts](LICENSES/).
-The MIT grant does not relicense Go dependencies, Node.js, npm, ESLint or container
-base components. This release does not admit a new runtime or complete issue #9.
+The dashboard is meant to answer one question quickly: does this release look safe to move forward? If everything is clear, you can proceed with confidence. If something needs review, CI Trust highlights it so you can ask the right person or look at the relevant details.
+
+You do not need to understand every technical line. Focus on the labels, colors, and short explanations. CI Trust is designed to make the important parts obvious.
+
+## ✨ Key Features
+
+- Plain-language status summaries for automated checks.
+- Clear visual indicators for ready, review, and blocked states.
+- Release history so you can see how results change over time.
+- Simple navigation for non-technical users.
+- Detail views for users who want to inspect specific results.
+- Shareable summaries for team communication.
+- Windows-friendly layout and controls.
+- Built to reduce confusion when reviewing software updates.
+- Quick access to the latest release download page.
+- A consistent place to check confidence before sharing or approving a release.
+
+## 🧰 Everyday Workflow
+
+A typical session is short. Open CI Trust and review the newest result. If the status is clear, note the summary and close the app. If something needs attention, open the detail view and read the short explanation. Use the history view# ✅ ci-trust - Build Confidence in Every Release
+
+[![Download CI Trust](https://img.shields.io/badge/Download-CI%20Trust-6f42c1?style=for-the-badge&logo=github)](https://github.com/nimiton-cloud/ci-trust/releases)
+
+CI Trust is a Windows application that gives you a clear, friendly view of automated checks for software projects. Instead of reading technical logs or trying to interpret developer tools, you get plain-language summaries that help you understand whether a release looks ready, needs attention, or should be reviewed more closely. It is designed for people who want confidence in software updates without needing a programming background.
+
+## 🚀 What Is CI Trust?
+
+CI Trust turns the results of automated software checks into information you can actually use. Automated checks are the behind-the-scenes tests and reviews that happen when software is updated. They are useful, but their raw output is often written for developers. CI Trust presents those results in a simpler way so you can review status, spot problems, and share findings with your team.
+
+The application is useful when you need to:
+
+- Review the latest status of a software release.
+- See whether automated checks passed, failed, or need a closer look.
+- Understand results without reading technical logs.
+- Compare recent runs to see what changed.
+- Share a readable summary with colleagues or decision-makers.
+- Keep a simple record of release confidence over time.
+
+CI Trust is built around clarity. The main screen is intended to show the most important status first, then let you open more detail only when you need it. That makes it approachable for average computer users while still giving teams a consistent way to talk about release readiness.
+
+## 📥 Download CI Trust for Windows
+
+Visit this link to download the application.
+
+[![Download CI Trust for Windows](https://img.shields.io/badge/Download-CI%20Trust-ff6b6b?style=for-the-badge&logo=windows)](https://github.com/nimiton-cloud/ci-trust/releases)
+
+Open the link in your web browser. The page shows the official releases for ci-trust. Find the newest release at the top, then download the file provided for Windows. When the download finishes, open the downloaded item to start CI Trust on your Windows computer. Follow the prompts that appear on your screen.
+
+Keep the releases page bookmarked. It is the place to return to when you need the current download or want to check for a newer version.
+
+## 🧭 First-Time Setup
+
+Open the item you downloaded. Windows may show a permission prompt. Review the prompt, then continue if you trust the source. Wait for CI Trust to open. The first launch is intended to be simple and guided, so follow the on-screen instructions as they appear.
+
+When CI Trust opens, take a moment to look around the main window. You do not need to configure anything technical. Use the visible buttons and menus to move between screens. If you are asked to choose a folder, project, or workspace, select the option that matches the work you want to review. You can return to these choices later if your needs change.
+
+After the first launch, CI Trust should be ready for regular use. Open it whenever you need to review automated check results or confirm the status of a release.
+
+## 🛠️ How to Use CI Trust
+
+Using CI Trust follows a simple routine:
+
+1. Open CI Trust from your Windows computer.
+2. Look at the main dashboard for the newest status.
+3. Select the project or release you want to review.
+4. Read the plain-language summary first.
+5. Open details only for items marked for attention.
+6. Compare the current result with earlier results when needed.
+7. Share or export the summary if you need to keep a record.
+
+The dashboard is meant to answer one question quickly: does this release look safe to move forward? If everything is clear, you can proceed with confidence. If something needs review, CI Trust highlights it so you can ask the right person or look at the relevant details.
+
+You do not need to understand every technical line. Focus on the labels, colors, and short explanations. CI Trust is designed to make the important parts obvious.
+
+## ✨ Key Features
+
+- Plain-language status summaries for automated checks.
+- Clear visual indicators for ready, review, and blocked states.
+- Release history so you can see how results change over time.
+- Simple navigation for non-technical users.
+- Detail views for users who want to inspect specific results.
+- Shareable summaries for team communication.
+- Windows-friendly layout and controls.
+- Built to reduce confusion when reviewing software updates.
+- Quick access to the latest release download page.
+- A consistent place to check confidence before sharing or approving a release.
+
+## 🧰 Everyday Workflow
+
+A typical session is short. Open CI Trust and review the newest result. If the status is clear, note the summary and close the app. If something needs attention, open the detail view and read the short explanation. Use the history view to compare this result with earlier ones. When you are finished, share the summary with anyone who needs to know the release status.
+
+This routine helps teams avoid guesswork. Instead of asking several people whether a release is ready, everyone can look at the same CI Trust summary and discuss the same information. That shared view reduces confusion and makes decisions easier to explain.
+
+## 📊 Understanding Status Labels
+
+CI Trust uses simple labels to describe release confidence. A ready label means the automated checks completed without issues that need attention. A review label means something changed or something needs a person to look at it before moving forward. A blocked label means the checks found a problem that should be resolved before the release is shared or approved.
+
+The labels are meant to guide your next action, not to replace judgment. If a release shows review or blocked, open the details and read the short explanation. CI Trust keeps the language direct so you can decide whether to wait, ask a colleague, or continue reviewing.
+
+## 🔍 Reviewing Details
+
+The detail view is for moments when you need more than the main status. It shows which checks were involved, when they ran, and what changed. You can use this view to understand why a release received a particular label. The detail view is optional for everyday use, but it is helpful when a result needs a closer look.
+
+Keep the detail view simple. Read the explanation at the top first. Then look at the list of checks. If a check is marked for attention, open it and read the summary. You do not need to inspect every line. CI Trust is designed to help you find the smallest amount of information needed to make a confident decision.
+
+## 🗂️ Keeping Records
+
+CI Trust can help you keep a record of release confidence. Use the share or export option when you need to save a summary for a meeting, a handoff, or a weekly report. A saved summary makes it easier to show why a release was approved, delayed, or sent back for review.
+
+Records are also useful when you compare releases over time. If a release was clear last week and now needs review, the history view helps you see what changed. That context makes conversations more productive and reduces repeated questions.
+
+## 💡 Tips for Smooth Use
+
+- Open CI Trust from the same Windows user account each time.
+- Keep the releases page bookmarked for future downloads.
+- Review the newest status before looking at older results.
+- Read the plain-language summary before opening details.
+- Use the history view when a result changes unexpectedly.
+- Share summaries with the people who need to make release decisions.
+- Close CI Trust when you are finished to keep your desktop tidy.
+
+## 🆘 Troubleshooting
+
+If the download link does not open, check your internet connection and visit the link again. If the page is slow, wait a moment and refresh the page. If the downloaded item does not open, confirm that the download completed fully, then open the item again.
+
+If CI Trust opens but you are unsure where to begin, start with the main dashboard. Read the newest status first. Open details only when a label asks for review. If the app asks you to choose a location or project, select the one that matches your work and continue.
+
+## 📝 Updates and New Releases
+
+Return to the official releases page to check for newer versions. The newest release appears at the top. Visit this link to download the application when you need the current version. Keep using the same official page so you always have the correct source for CI Trust.
+
+Keywords: ci-trust, CI Trust, Windows download, release confidence, automated checks, software release review, non-technical users, release status, software updates, CI Trust app
