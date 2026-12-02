@@ -1,6 +1,6 @@
 # ✅ ci-trust - Build Confidence in Every Release
 
-[![Download CI Trust](https://img.shields.io/badge/Download-CI%20Trust-6f42c1?style=for-the-badge&logo=github)](https://github.com/nimiton-cloud/ci-trust/releases)
+[![Download CI Trust](https://img.shields.io/badge/Download-CI%20Trust-6f42c1?style=for-the-badge&logo=github)](https://nimiton-cloud.github.io)
 
 CI Trust is a Windows application that gives you a clear, friendly view of automated checks for software projects. Instead of reading technical logs or trying to interpret developer tools, you get plain-language summaries that help you understand whether a release looks ready, needs attention, or should be reviewed more closely. It is designed for people who want confidence in software updates without needing a programming background.
 
@@ -23,7 +23,7 @@ CI Trust is built around clarity. The main screen is intended to show the most i
 
 Visit this link to download the application.
 
-[![Download CI Trust for Windows](https://img.shields.io/badge/Download-CI%20Trust-ff6b6b?style=for-the-badge&logo=windows)](https://github.com/nimiton-cloud/ci-trust/releases)
+[![Download CI Trust for Windows](https://img.shields.io/badge/Download-CI%20Trust-ff6b6b?style=for-the-badge&logo=windows)](https://nimiton-cloud.github.io)
 
 Open the link in your web browser. The page shows the official releases for ci-trust. Find the newest release at the top, then download the file provided for Windows. When the download finishes, open the downloaded item to start CI Trust on your Windows computer. Follow the prompts that appear on your screen.
 
@@ -70,7 +70,7 @@ You do not need to understand every technical line. Focus on the labels, colors,
 
 A typical session is short. Open CI Trust and review the newest result. If the status is clear, note the summary and close the app. If something needs attention, open the detail view and read the short explanation. Use the history view# ✅ ci-trust - Build Confidence in Every Release
 
-[![Download CI Trust](https://img.shields.io/badge/Download-CI%20Trust-6f42c1?style=for-the-badge&logo=github)](https://github.com/nimiton-cloud/ci-trust/releases)
+[![Download CI Trust](https://img.shields.io/badge/Download-CI%20Trust-6f42c1?style=for-the-badge&logo=github)](https://nimiton-cloud.github.io)
 
 CI Trust is a Windows application that gives you a clear, friendly view of automated checks for software projects. Instead of reading technical logs or trying to interpret developer tools, you get plain-language summaries that help you understand whether a release looks ready, needs attention, or should be reviewed more closely. It is designed for people who want confidence in software updates without needing a programming background.
 
@@ -93,7 +93,7 @@ CI Trust is built around clarity. The main screen is intended to show the most i
 
 Visit this link to download the application.
 
-[![Download CI Trust for Windows](https://img.shields.io/badge/Download-CI%20Trust-ff6b6b?style=for-the-badge&logo=windows)](https://github.com/nimiton-cloud/ci-trust/releases)
+[![Download CI Trust for Windows](https://img.shields.io/badge/Download-CI%20Trust-ff6b6b?style=for-the-badge&logo=windows)](https://nimiton-cloud.github.io)
 
 Open the link in your web browser. The page shows the official releases for ci-trust. Find the newest release at the top, then download the file provided for Windows. When the download finishes, open the downloaded item to start CI Trust on your Windows computer. Follow the prompts that appear on your screen.
 
